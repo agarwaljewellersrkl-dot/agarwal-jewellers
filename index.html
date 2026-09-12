@@ -42,13 +42,13 @@ body { background: var(--rich-black); color: var(--text-white); min-height: 100v
 @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
 /* WALLET & ACTIONS */
-.gold-card { background: linear-gradient(145deg, #1c1508, #000); padding: 30px; border-radius: 24px; border: 1px solid var(--gold); text-align: center; margin-bottom: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.4); }
-.gold-card h1 { font-size: 34px; color: var(--gold); font-weight: 700; margin: 5px 0; }
-.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
-.act-item { background: var(--card-dark); border: 1px solid var(--border-color); padding: 20px; border-radius: 20px; text-align: center; cursor: pointer; }
-.act-item b { font-size: 13px; color: var(--gold); text-transform: uppercase; }
+.gold-card { background: linear-gradient(145deg, #1c1508, #000); padding: 25px; border-radius: 24px; border: 1px solid var(--gold); text-align: center; margin-bottom: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+.gold-card h1 { font-size: 30px; color: var(--gold); font-weight: 700; margin: 5px 0; }
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 25px; }
+.act-item { background: var(--card-dark); border: 1px solid var(--border-color); padding: 18px; border-radius: 20px; text-align: center; cursor: pointer; }
+.act-item b { font-size: 12px; color: var(--gold); text-transform: uppercase; }
 
-/* CHAT SYSTEM UI */
+/* CHAT UI */
 .chat-window { height: calc(100vh - 190px); display: flex; flex-direction: column; background: #000; border-radius: 20px; border: 1px solid #222; overflow: hidden; }
 .chat-msgs { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 12px; }
 .msg { max-width: 80%; padding: 10px 15px; border-radius: 15px; font-size: 14px; line-height: 1.4; position: relative; }
@@ -58,8 +58,8 @@ body { background: var(--rich-black); color: var(--text-white); min-height: 100v
 .chat-input-area { padding: 12px; background: #111; display: flex; gap: 10px; border-top: 1px solid #222; }
 
 /* GENERAL CARDS */
-.card { background: var(--card-dark); padding: 25px; border-radius: 22px; border: 1px solid var(--border-color); margin-bottom: 15px; }
-.track-card { background: #000; border: 1px solid #222; padding: 15px; border-radius: 15px; margin-bottom: 12px; border-left: 4px solid var(--warning); }
+.card { background: var(--card-dark); padding: 22px; border-radius: 22px; border: 1px solid var(--border-color); margin-bottom: 15px; }
+.track-card { background: #000; border: 1px solid #222; padding: 12px; border-radius: 15px; margin-bottom: 10px; border-left: 4px solid var(--warning); }
 .status-tag { font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
 
 /* INPUTS & BUTTONS */
@@ -70,10 +70,10 @@ input, select { width: 100%; padding: 14px; background: #000; border: 1.5px soli
 .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #000; border-top: 1.5px solid var(--gold); display: flex; justify-content: space-around; padding: 12px 0; z-index: 1000; }
 .nav-tab { text-align: center; color: var(--text-gray); font-size: 10px; cursor: pointer; flex: 1; }
 .nav-tab.active { color: var(--gold); }
-.nav-tab div { font-size: 22px; margin-bottom: 3px; }
+.nav-tab div { font-size: 20px; margin-bottom: 3px; }
 
-.pay-box { background: #fff; color: #000; padding: 15px; border-radius: 15px; margin: 15px 0; font-size: 13px; }
-.qr-img { width: 150px; height: 150px; margin: 0 auto; display: block; border: 1px solid #eee; }
+.pay-box { background: #fff; color: #000; padding: 15px; border-radius: 15px; margin: 15px 0; font-size: 13px; text-align: center; }
+.qr-img { width: 160px; height: 160px; margin: 0 auto; display: block; border: 1px solid #eee; }
 .hidden { display: none !important; }
 </style>
 </head>
@@ -85,7 +85,7 @@ input, select { width: 100%; padding: 14px; background: #000; border: 1.5px soli
         <p style="color:gray; font-size:11px; margin-bottom:25px;">SECURE CUSTOMER LOGIN</p>
         <input type="number" id="loginAadh" placeholder="12 Digit Aadhaar Number">
         <input type="password" id="loginPass" placeholder="Enter Password">
-        <button class="btn-gold" id="loginBtn" onclick="loginUser()">Sign In</button>
+        <button class="btn-gold" onclick="loginUser()">Sign In</button>
     </div>
 </div>
 
@@ -96,30 +96,41 @@ input, select { width: 100%; padding: 14px; background: #000; border: 1.5px soli
         <!-- DASHBOARD -->
         <div class="view active" id="dashView">
             <div class="gold-card">
-                <p style="font-size:11px; color:gray;">YOUR GOLD BALANCE</p>
+                <p style="font-size:11px; color:gray;">GOLD WALLET</p>
                 <h1 id="userGold">0.0000 g</h1>
                 <span style="font-size:12px; color:var(--gold);">Live Rate: ₹ <span id="rateLabel">0</span>/g</span>
             </div>
-            <div class="action-grid">
-                <div class="act-item" onclick="navTo('buyView', this)"><span>💰</span><br><b>Buy Gold</b></div>
-                <div class="act-item" onclick="navTo('sellView', this)"><span>⚖️</span><br><b>Sell Gold</b></div>
-                <div class="act-item" onclick="navTo('schemesView', this)"><span>💎</span><br><b>Schemes</b></div>
-                <div class="act-item" onclick="navTo('historyView', this)"><span>📄</span><br><b>Ledger</b></div>
+
+            <div class="gold-card" style="background: linear-gradient(145deg, #0d1117, #000); border-color: var(--success);">
+                <p style="font-size:11px; color:gray;">CASH WALLET</p>
+                <h1 id="userWalletCash" style="color:var(--success);">₹ 0</h1>
+                <button class="btn-gold" style="padding:8px 15px; width:auto; font-size:11px; margin-top:10px;" onclick="navTo('addMoneyView')">+ Add Money</button>
             </div>
-            <h4 style="color:var(--gold); margin-bottom:15px;">Active Requests Tracking</h4>
+
+            <div class="action-grid">
+                <div class="act-item" onclick="navTo('buyView')"><span>💰</span><br><b>Buy Gold</b></div>
+                <div class="act-item" onclick="navTo('sellView')"><span>⚖️</span><br><b>Sell Gold</b></div>
+                <div class="act-item" onclick="navTo('schemesView')"><span>💎</span><br><b>Schemes</b></div>
+                <div class="act-item" onclick="navTo('historyView')"><span>📄</span><br><b>Ledger</b></div>
+            </div>
+
+            <h4 style="color:var(--gold); margin-bottom:15px;">Active Requests</h4>
             <div id="requestTrackingList"></div>
         </div>
 
-        <!-- CHAT VIEW (NEW FEATURE) -->
-        <div class="view" id="chatView">
-            <h2 style="color:var(--gold);">Support Chat</h2><br>
-            <div class="chat-window">
-                <div class="chat-msgs" id="userChatBox"></div>
-                <div class="chat-input-area">
-                    <label style="cursor:pointer; background:#222; padding:10px; border-radius:10px; font-size:18px;">📷<input type="file" id="userChatImg" accept="image/*" class="hidden" onchange="sendImgMsg()"></label>
-                    <input type="text" id="userChatInput" placeholder="Type a message..." style="flex:1; margin-top:0;">
-                    <button class="btn-gold" style="width:auto; margin-top:0; padding:10px 20px;" onclick="sendTextMsg()">Send</button>
+        <!-- ADD MONEY VIEW -->
+        <div class="view" id="addMoneyView">
+            <h2>Add Cash to Wallet</h2><br>
+            <div class="card">
+                <input type="number" id="addCashAmt" placeholder="Enter Amount ₹">
+                <div class="pay-box">
+                    <img src="" id="shopQR_wallet" class="qr-img"><br>
+                    <p><b>UPI:</b> <span id="shopUPI_wallet">...</span></p>
                 </div>
+                <p style="font-size:11px; color:gray; text-align:center;">Scan & Pay then upload screenshot below</p>
+                <input type="file" id="walletSS" accept="image/*" style="margin-top:15px;">
+                <button class="btn-gold" onclick="submitWalletDeposit()">Submit Deposit Request</button>
+                <button class="btn-gold" style="background:#222; color:white;" onclick="navTo('dashView')">Back</button>
             </div>
         </div>
 
@@ -131,15 +142,30 @@ input, select { width: 100%; padding: 14px; background: #000; border: 1.5px soli
                     <div><small>Gold Grams</small><input type="number" id="buyG" step="0.0001" oninput="calculate('BUY', 'G')"></div>
                     <div><small>Rupees ₹</small><input type="number" id="buyA" oninput="calculate('BUY', 'A')"></div>
                 </div>
-                <div class="pay-box" id="storePayDetails">
-                    <p style="text-align:center; font-weight:bold; border-bottom:1px solid #ddd;">SHOP PAYMENT INFO</p>
-                    <img src="" id="shopQR" class="qr-img"><br>
-                    <p><b>UPI ID:</b> <span id="shopUPI">...</span></p>
-                    <p id="shopBankDetails">Loading bank info...</p>
+
+                <div style="margin-top:20px;">
+                    <label style="font-size:12px;">Choose Payment Mode:</label>
+                    <select id="buyPayMode" onchange="toggleBuyMode(this.value)">
+                        <option value="DIRECT">Pay via Screenshot (Direct)</option>
+                        <option value="WALLET">Pay via Cash Wallet</option>
+                    </select>
                 </div>
-                <label style="font-size:12px;">Payment Screenshot:</label>
-                <input type="file" id="buySS" accept="image/*">
-                <button class="btn-gold" id="buyBtn" onclick="submitBuy()">Submit Purchase</button>
+
+                <div id="buyDirectSection">
+                    <div class="pay-box">
+                        <img src="" id="shopQR_buy" class="qr-img"><br>
+                        <p>UPI ID: <span id="shopUPI_buy">...</span></p>
+                    </div>
+                    <label style="font-size:12px;">Payment Screenshot:</label>
+                    <input type="file" id="buySS" accept="image/*">
+                </div>
+
+                <div id="buyWalletSection" class="hidden" style="margin-top:15px; padding:15px; background:#1a332a; border-radius:12px;">
+                    <p>Wallet Balance: <b id="buyWalletLabel" style="color:var(--success);">₹ 0</b></p>
+                    <p id="buyWarning" style="color:var(--danger); font-size:11px; display:none;">Insufficient Balance!</p>
+                </div>
+
+                <button class="btn-gold" id="buyBtn" onclick="submitBuy()">Confirm Purchase</button>
             </div>
         </div>
 
@@ -147,11 +173,11 @@ input, select { width: 100%; padding: 14px; background: #000; border: 1.5px soli
         <div class="view" id="sellView">
             <h2>Sell Gold</h2><br>
             <div class="card">
-                <p>Available for Sale: <b id="maxSell">0.0000 g</b></p>
+                <p>Available: <b id="maxSell">0.0000 g</b></p>
                 <input type="number" id="sellG" placeholder="Grams" step="0.0001" oninput="calculate('SELL', 'G')">
-                <input type="number" id="sellA" placeholder="Amount ₹" oninput="calculate('SELL', 'A')">
-                <input type="text" id="payout" placeholder="Payout Details (UPI/Bank)">
-                <button class="btn-gold" id="sellBtn" onclick="submitSell()">Request Payout</button>
+                <input type="number" id="sellA" placeholder="Amount ₹" oninput="calculate('SELL', 'A')" readonly>
+                <p style="font-size:10px; color:var(--warning); margin-top:5px;">Amount will be credited to your Cash Wallet upon approval.</p>
+                <button class="btn-gold" id="sellBtn" onclick="submitSell()">Submit Sell Request</button>
             </div>
         </div>
 
@@ -159,6 +185,19 @@ input, select { width: 100%; padding: 14px; background: #000; border: 1.5px soli
         <div class="view" id="schemesView">
             <h2>My Saving Schemes</h2><br>
             <div id="schemeDisplay"></div>
+        </div>
+
+        <!-- CHAT VIEW -->
+        <div class="view" id="chatView">
+            <h2 style="color:var(--gold);">Support Chat</h2><br>
+            <div class="chat-window">
+                <div class="chat-msgs" id="userChatBox"></div>
+                <div class="chat-input-area">
+                    <label style="cursor:pointer; background:#222; padding:10px; border-radius:10px; font-size:18px;">📷<input type="file" id="userChatImg" accept="image/*" class="hidden" onchange="sendImgMsg()"></label>
+                    <input type="text" id="userChatInput" placeholder="Type a message..." style="flex:1; margin-top:0;">
+                    <button class="btn-gold" style="width:auto; margin-top:0; padding:10px 20px;" onclick="sendTextMsg()">Send</button>
+                </div>
+            </div>
         </div>
 
         <!-- HISTORY -->
@@ -188,26 +227,34 @@ input, select { width: 100%; padding: 14px; background: #000; border: 1.5px soli
     </nav>
 </div>
 
-<!-- PAY MODAL -->
+<!-- SCHEME PAY MODAL -->
 <div id="payModal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:2000; display:flex; justify-content:center; align-items:center; padding:20px;">
     <div class="card" style="width:100%; max-width:400px; border:1px solid var(--gold);">
         <h3>Scheme Deposit</h3><br>
-        <div class="pay-box"><img src="" id="shopQR2" class="qr-img"><p>UPI: <span id="shopUPI2">...</span></p></div>
-        <p>Amount: <b id="payAmtLabel">₹ 0</b></p>
-        <input type="file" id="paySS" accept="image/*">
-        <button class="btn-gold" id="modalPayBtn" onclick="confirmPayment()">Submit Screenshot</button>
+        <p>Paying: <b id="payAmtLabel">₹ 0</b></p>
+        
+        <select id="schPayMode" onchange="toggleSchMode(this.value)" style="margin-bottom:15px;">
+            <option value="DIRECT">Direct Screenshot</option>
+            <option value="WALLET">From Cash Wallet</option>
+        </select>
+
+        <div id="schDirectBox">
+            <div class="pay-box"><img src="" id="shopQR_sch" class="qr-img"><p>UPI: <span id="shopUPI_sch">...</span></p></div>
+            <input type="file" id="paySS" accept="image/*">
+        </div>
+
+        <button class="btn-gold" id="modalPayBtn" onclick="confirmSchemePayment()">Confirm Payment</button>
         <button class="btn-gold" style="background:#222; color:white; margin-top:10px;" onclick="closeModal()">Back</button>
     </div>
 </div>
 
 <script>
-/* FIREBASE & CONFIG */
 const firebaseConfig = { apiKey: "AIzaSyC2vn25_e0wvWcD7bDmxPOupzhhQuLhASU", authDomain: "agarwal-jewellers-7467f.firebaseapp.com", databaseURL: "https://agarwal-jewellers-7467f-default-rtdb.firebaseio.com", projectId: "agarwal-jewellers-7467f", storageBucket: "agarwal-jewellers-7467f.firebasestorage.app", messagingSenderId: "326980088267", appId: "1:326980088267:web:3125bb439c56c39ef0064e", measurementId: "G-TGYCJ78WWY" };
 const IMGBB_API_KEY = "936199dd7b6ee6e8e9ff3703b29ba3e1";
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database(); const auth = firebase.auth();
 
-let user = null; let rate = 0; let activeSid = null;
+let user = null; let rate = 0; let sellDeduction = 0; let activeSid = null;
 
 function navTo(v, el) {
     document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
@@ -234,16 +281,22 @@ function loginUser() {
 }
 
 function initApp(uid) {
+    db.ref('settings/payment/sellDeduction').on('value', s => { sellDeduction = s.val() || 0; });
     db.ref('goldRates/current').on('value', s => { rate = s.val() ? s.val().ratePerGram : 0; document.getElementById('rateLabel').innerText = rate; });
+    
     db.ref('settings/payment').on('value', s => {
         let p = s.val() || {};
-        document.getElementById('shopQR').src = document.getElementById('shopQR2').src = p.qrCodeUrl || '';
-        document.getElementById('shopUPI').innerText = document.getElementById('shopUPI2').innerText = p.upiId || '-';
-        document.getElementById('shopBankDetails').innerHTML = `<b>Bank:</b> ${p.bankName}<br><b>A/c:</b> ${p.accNo}<br><b>IFSC:</b> ${p.ifsc}<br><b>Holder:</b> ${p.accHolder}`;
+        const qrs = ['shopQR_wallet', 'shopQR_buy', 'shopQR_sch'];
+        const upis = ['shopUPI_wallet', 'shopUPI_buy', 'shopUPI_sch'];
+        qrs.forEach(id => document.getElementById(id).src = p.qrCodeUrl || '');
+        upis.forEach(id => document.getElementById(id).innerText = p.upiId || '-');
     });
+
     db.ref('users/'+uid).on('value', s => {
         user = { uid: uid, ...s.val() };
         document.getElementById('userGold').innerText = (user.wallet.available || 0).toFixed(4) + " g";
+        document.getElementById('userWalletCash').innerText = "₹ " + (user.wallet.cash || 0).toLocaleString();
+        document.getElementById('buyWalletLabel').innerText = "₹ " + (user.wallet.cash || 0).toLocaleString();
         document.getElementById('maxSell').innerText = (user.wallet.available || 0).toFixed(4) + " g";
         document.getElementById('myName').innerText = user.personalDetails.fullName;
         document.getElementById('myAadh').innerText = "UID: " + user.personalDetails.aadhaar;
@@ -253,7 +306,100 @@ function initApp(uid) {
     loadChat(uid); track(uid); loadHistory(uid);
 }
 
-/* CHAT LOGIC */
+function calculate(m, t) {
+    let g = document.getElementById(m==='BUY'?'buyG':'sellG'); 
+    let a = document.getElementById(m==='BUY'?'buyA':'sellA');
+    let activeRate = (m === 'SELL') ? Math.round(rate * (1 - sellDeduction/100)) : rate;
+    if(t==='G') a.value = Math.round(parseFloat(g.value||0)*activeRate); 
+    else g.value = (parseFloat(a.value||0)/activeRate).toFixed(4);
+}
+
+// WALLET DEPOSIT
+async function submitWalletDeposit() {
+    let amt = parseFloat(document.getElementById('addCashAmt').value);
+    let ss = document.getElementById('walletSS').files[0];
+    if(!amt || !ss) return alert("Fill Amount & Screenshot");
+    let url = await upload(ss);
+    db.ref('walletRequests').push({ userId: user.uid, customerName: user.personalDetails.fullName, amount: amt, screenshotUrl: url, status: 'PENDING', createdAt: Date.now() });
+    alert("Deposit Request Sent!"); navTo('dashView');
+}
+
+// BUY GOLD
+function toggleBuyMode(v) {
+    document.getElementById('buyDirectSection').classList.toggle('hidden', v === 'WALLET');
+    document.getElementById('buyWalletSection').classList.toggle('hidden', v === 'DIRECT');
+}
+
+async function submitBuy() {
+    let g = parseFloat(document.getElementById('buyG').value);
+    let amt = Math.round(g * rate);
+    let mode = document.getElementById('buyPayMode').value;
+    
+    if(!g) return alert("Enter Grams");
+
+    if(mode === 'WALLET') {
+        if(user.wallet.cash < amt) return alert("Insufficient Wallet Cash!");
+        if(!confirm(`Confirm payment of ₹${amt} from your wallet?`)) return;
+        
+        // Deduct from wallet first
+        await db.ref(`users/${user.uid}/wallet/cash`).transaction(c => (c || 0) - amt);
+        db.ref('buyRequests').push({ userId: user.uid, customerName: user.personalDetails.fullName, grams: g, amount: amt, mode: 'WALLET', status: 'PENDING', createdAt: Date.now() });
+    } else {
+        let ss = document.getElementById('buySS').files[0];
+        if(!ss) return alert("Select Screenshot");
+        let url = await upload(ss);
+        db.ref('buyRequests').push({ userId: user.uid, customerName: user.personalDetails.fullName, grams: g, amount: amt, mode: 'DIRECT', screenshotUrl: url, status: 'PENDING', createdAt: Date.now() });
+    }
+    alert("Request Sent!"); navTo('dashView');
+}
+
+// SELL GOLD
+async function submitSell() {
+    let g = parseFloat(document.getElementById('sellG').value);
+    let sRate = Math.round(rate * (1 - sellDeduction/100));
+    let amt = Math.round(g * sRate);
+    if(!g || g > user.wallet.available) return alert("Error in Gold Balance");
+    
+    // Reserve the gold
+    await db.ref(`users/${user.uid}/wallet/available`).transaction(c => c - g);
+    await db.ref(`users/${user.uid}/wallet/reserved`).transaction(c => (c||0) + g);
+    
+    db.ref('sellRequests').push({ userId: user.uid, customerName: user.personalDetails.fullName, grams: g, amount: amt, status: 'PENDING', createdAt: Date.now() });
+    alert("Sell Request Sent! Cash will be added to your wallet upon approval."); navTo('dashView');
+}
+
+// SCHEMES
+function renderSchemes(sc) {
+    let h = ''; for(let id in sc) { if(sc[id].status === 'CLOSED') continue;
+        h += `<div class="card"><b>Plan: ₹ ${sc[id].plan}</b><br><h2 style="color:var(--gold);">Total: ₹ ${sc[id].balance || 0}</h2><button class="btn-gold" style="padding:10px;" onclick="openModal('${id}', ${sc[id].plan})">Pay Installment</button></div>`;
+    }
+    document.getElementById('schemeDisplay').innerHTML = h || '<p style="text-align:center;">No Active Schemes</p>';
+}
+
+function openModal(id, amt) { activeSid = id; document.getElementById('payAmtLabel').innerText = "₹ "+amt; document.getElementById('payModal').classList.remove('hidden'); }
+function closeModal() { document.getElementById('payModal').classList.add('hidden'); }
+
+function toggleSchMode(v) { document.getElementById('schDirectBox').classList.toggle('hidden', v === 'WALLET'); }
+
+async function confirmSchemePayment() {
+    let mode = document.getElementById('schPayMode').value;
+    let amt = parseFloat(document.getElementById('payAmtLabel').innerText.replace('₹ ',''));
+    
+    if(mode === 'WALLET') {
+        if(user.wallet.cash < amt) return alert("Insufficient Wallet Cash!");
+        if(!confirm(`Pay ₹${amt} from wallet?`)) return;
+        await db.ref(`users/${user.uid}/wallet/cash`).transaction(c => (c || 0) - amt);
+        db.ref('schemePayments').push({ userId: user.uid, customerName: user.personalDetails.fullName, schemeId: activeSid, amount: amt, mode: 'WALLET', status: 'PENDING', createdAt: Date.now() });
+    } else {
+        let ss = document.getElementById('paySS').files[0];
+        if(!ss) return alert("Select Screenshot");
+        let url = await upload(ss);
+        db.ref('schemePayments').push({ userId: user.uid, customerName: user.personalDetails.fullName, schemeId: activeSid, amount: amt, mode: 'DIRECT', screenshotUrl: url, status: 'PENDING', createdAt: Date.now() });
+    }
+    alert("Payment Sent!"); closeModal();
+}
+
+// OTHERS
 function loadChat(uid) {
     db.ref('chats/'+uid).on('value', s => {
         let h = ''; s.forEach(m => { let d = m.val(); h += `<div class="msg ${d.sender==='admin'?'msg-admin':'msg-user'}">${d.text || ''} ${d.image?`<img src="${d.image}">`:''}</div>`; });
@@ -273,35 +419,14 @@ async function sendImgMsg() {
     db.ref('unreadCounts/'+user.uid).transaction(c => (c||0)+1);
 }
 
-/* CALCULATOR & REQUESTS */
-function calculate(m, t) {
-    let g = document.getElementById(m==='BUY'?'buyG':'sellG'); let a = document.getElementById(m==='BUY'?'buyA':'sellA');
-    if(t==='G') a.value = Math.round(parseFloat(g.value||0)*rate); else g.value = (parseFloat(a.value||0)/rate).toFixed(4);
-}
-async function submitBuy() {
-    let g = parseFloat(document.getElementById('buyG').value); let ss = document.getElementById('buySS').files[0];
-    if(!g || !ss) return alert("Fill all fields");
-    let url = await upload(ss);
-    db.ref('buyRequests').push({ userId: user.uid, customerName: user.personalDetails.fullName, grams: g, amount: Math.round(g*rate), screenshotUrl: url, status: 'PENDING', createdAt: Date.now() });
-    alert("Sent!"); navTo('dashView');
-}
-async function submitSell() {
-    let g = parseFloat(document.getElementById('sellG').value); let d = document.getElementById('payout').value;
-    if(!g || g > user.wallet.available || !d) return alert("Error in Balance/Details");
-    await db.ref(`users/${user.uid}/wallet/available`).transaction(c => c - g);
-    await db.ref(`users/${user.uid}/wallet/reserved`).transaction(c => (c||0) + g);
-    db.ref('sellRequests').push({ userId: user.uid, customerName: user.personalDetails.fullName, grams: g, amount: Math.round(g*rate), payout: d, status: 'PENDING', createdAt: Date.now() });
-    alert("Sent!"); navTo('dashView');
-}
-
-/* TRACKING & HISTORY */
 function track(uid) {
     db.ref().on('value', s => {
-        let b = s.child('buyRequests').val() || {}; let se = s.child('sellRequests').val() || {}; let sp = s.child('schemePayments').val() || {};
+        let b = s.child('buyRequests').val() || {}; let se = s.child('sellRequests').val() || {}; let sp = s.child('schemePayments').val() || {}; let wa = s.child('walletRequests').val() || {};
         let h = ''; let all = [];
-        for(let k in b) if(b[k].userId === uid) all.push({...b[k], type:'Gold Purchase'});
-        for(let k in se) if(se[k].userId === uid) all.push({...se[k], type:'Gold Sale'});
-        for(let k in sp) if(sp[k].userId === uid) all.push({...sp[k], type:'Scheme Pay'});
+        for(let k in b) if(b[k].userId === uid) all.push({...b[k], type:'Purchase'});
+        for(let k in se) if(se[k].userId === uid) all.push({...se[k], type:'Sale'});
+        for(let k in sp) if(sp[k].userId === uid) all.push({...sp[k], type:'Scheme'});
+        for(let k in wa) if(wa[k].userId === uid) all.push({...wa[k], type:'Wallet'});
         all.sort((a,b)=>b.createdAt - a.createdAt).slice(0,5).forEach(i => {
             let clr = i.status==='APPROVED'?'#2ecc71':i.status==='REJECTED'?'#ff4d4d':'#f1c40f';
             h += `<div class="track-card" style="border-left-color:${clr}"><b>${i.type}</b> <span class="status-tag" style="background:${clr};color:black;">${i.status}</span><br>₹ ${i.amount}</div>`;
@@ -309,6 +434,7 @@ function track(uid) {
         document.getElementById('requestTrackingList').innerHTML = h || 'No requests.';
     });
 }
+
 function loadHistory(uid) {
     db.ref('allTransactions/'+uid).limitToLast(50).on('value', s => {
         let h = ''; s.forEach(l => { let d=l.val(); h += `<div class="card" style="padding:15px;margin-bottom:8px;"><b>${d.type}</b> <b style="color:var(--gold);float:right;">₹${d.amount}</b><br><small>${new Date(d.date).toLocaleString()}</small></div>`; });
@@ -316,20 +442,6 @@ function loadHistory(uid) {
     });
 }
 
-function renderSchemes(sc) {
-    let h = ''; for(let id in sc) { if(sc[id].status === 'CLOSED') continue;
-        h += `<div class="card"><b>Plan: ₹ ${sc[id].plan}</b><br><h2 style="color:var(--gold);">₹ ${sc[id].balance || 0}</h2><button class="btn-gold" style="padding:10px;" onclick="openModal('${id}', ${sc[id].plan})">Deposit</button></div>`;
-    }
-    document.getElementById('schemeDisplay').innerHTML = h || '<p style="text-align:center;">No Active Schemes</p>';
-}
-function openModal(id, amt) { activeSid = id; document.getElementById('payAmtLabel').innerText = "₹ "+amt; document.getElementById('payModal').classList.remove('hidden'); }
-function closeModal() { document.getElementById('payModal').classList.add('hidden'); }
-async function confirmPayment() {
-    let ss = document.getElementById('paySS').files[0]; if(!ss) return alert("Select Screenshot");
-    let url = await upload(ss);
-    db.ref('schemePayments').push({ userId: user.uid, customerName: user.personalDetails.fullName, schemeId: activeSid, amount: parseFloat(document.getElementById('payAmtLabel').innerText.replace('₹ ','')), screenshotUrl: url, status: 'PENDING', createdAt: Date.now() });
-    alert("Sent!"); closeModal();
-}
 async function upload(f) { const fd = new FormData(); fd.append("image", f); const r = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {method:"POST", body:fd}); const d = await r.json(); return d.data.url; }
 </script>
 </body>
