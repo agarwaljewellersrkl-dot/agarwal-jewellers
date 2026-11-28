@@ -435,9 +435,10 @@ function track(uid) {
     });
 }
 
+function escHtml(str) { return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function loadHistory(uid) {
     db.ref('allTransactions/'+uid).limitToLast(50).on('value', s => {
-        let h = ''; s.forEach(l => { let d=l.val(); h += `<div class="card" style="padding:15px;margin-bottom:8px;"><b>${d.type}</b> <b style="color:var(--gold);float:right;">₹${d.amount}</b><br><small>${new Date(d.date).toLocaleString()}</small></div>`; });
+        let h = ''; s.forEach(l => { let d=l.val(); let descHtml = d.description ? `<br><small style="color:#ccc;">Note: ${escHtml(d.description)}</small>` : ''; h += `<div class="card" style="padding:15px;margin-bottom:8px;"><b>${d.type}</b> <b style="color:var(--gold);float:right;">₹${d.amount}</b><br><small>${new Date(d.date).toLocaleString()}</small>${descHtml}</div>`; });
         document.getElementById('historyDisplay').innerHTML = h || 'No History';
     });
 }
